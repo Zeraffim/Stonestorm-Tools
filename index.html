@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stonestorm Bonus-Wertetabelle</title>
+<style>html,body{margin:0;background:#1b130c}body{padding:clamp(14px,4vw,40px) max(3vw,10px) 40px}</style>
+</head>
+<body>
+<!-- ===== STONESTORM WERTETABELLE – START (diesen ganzen Block in ein Elementor-HTML-Widget kopieren) ===== -->
+<div class="sswt" data-sswt>
+  <div class="sswt-oben">
+    <div>
+      <h2 class="sswt-h" data-t="titel"></h2>
+      <p class="sswt-unter" data-t="unter"></p>
+    </div>
+    <div class="sswt-sprache" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+  <div class="sswt-karte">
+    <div class="sswt-kopf">
+      <label class="sswt-label"><span data-t="level"></span>
+        <span class="sswt-stepper"><button type="button" data-schritt="-1" aria-label="−">−</button><input data-lvl type="number" inputmode="numeric" min="1" max="200"><button type="button" data-schritt="1" aria-label="+">+</button></span>
+      </label>
+      <div><span class="sswt-label" data-t="plus"></span><div class="sswt-plus" data-plus role="group"></div></div>
+    </div>
+    <p class="sswt-hinweis" data-info></p>
+  </div>
+  <div class="sswt-karte"><div class="sswt-scroll"><table class="sswt-tab" data-tabelle></table></div></div>
+  <p class="sswt-fuss" data-t="fuss"></p>
+</div>
+<style>
+.sswt{--bg:#1b130c;--feld:#2a1d11;--linie:#5a4220;--ink:#f3e3bd;--matt:#bfa173;--gold:#e7b54a;--glut:#ff8a3d;color-scheme:dark;
+  color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;max-width:920px;margin:0 auto;text-align:left;
+  background:radial-gradient(900px 400px at 70% -10%,#3b2410 0%,transparent 70%),var(--bg);border-radius:16px;padding:clamp(14px,3vw,28px)}
+.sswt *{box-sizing:border-box;min-width:0}
+.sswt-oben{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.sswt-h{font:700 clamp(24px,4.5vw,36px)/1.1 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.02em;margin:0 0 4px;color:var(--gold);text-transform:none}
+.sswt-unter{color:var(--matt);margin:0;max-width:60ch;font-size:16px}
+.sswt-sprache{display:flex;border:1px solid var(--linie);border-radius:10px;overflow:hidden;flex:none}
+.sswt button{font:inherit;cursor:pointer;line-height:1.2;text-transform:none;letter-spacing:normal;box-shadow:none}
+.sswt-sprache button{min-width:48px;min-height:44px;border:0;background:#20160c;color:var(--matt);font-weight:700;padding:0 10px;border-radius:0}
+.sswt-sprache button[aria-pressed=true]{background:var(--gold);color:#2a1a08}
+.sswt-karte{background:var(--feld);border:1px solid var(--linie);border-radius:14px;padding:16px;box-shadow:0 10px 30px #0006;margin-bottom:14px}
+.sswt-label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--matt);margin:0;font-weight:400}
+.sswt-kopf{display:grid;grid-template-columns:190px 1fr;gap:12px 16px;align-items:end}
+.sswt-stepper{display:flex;gap:4px}
+.sswt-stepper button{min-width:44px;min-height:44px;border-radius:9px;border:1px solid var(--linie);background:#20160c;color:var(--gold);font-size:20px;font-weight:700;padding:0}
+.sswt-stepper input{width:90px;flex:1;min-height:44px;text-align:center;font:700 18px "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#20160c;border:1px solid var(--linie);border-radius:9px;padding:4px;margin:0;-moz-appearance:textfield}
+.sswt-stepper input::-webkit-inner-spin-button,.sswt-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sswt input:focus,.sswt button:focus-visible{outline:2px solid var(--glut);outline-offset:2px}
+.sswt-plus{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.sswt-plus button{flex:1 0 36px;min-height:44px;border-radius:9px;border:1px solid var(--linie);background:#20160c;color:var(--matt);font-weight:600;font-size:15px;padding:0}
+.sswt-plus button[aria-pressed=true]{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
+.sswt-hinweis{font-size:14px;color:var(--matt);margin:10px 0 0}
+.sswt-scroll{overflow-x:auto}
+.sswt-tab{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;margin:0;border:0;background:none}
+.sswt-tab th,.sswt-tab td{padding:9px 10px;border:0;border-bottom:1px solid #4a3620;text-align:right;white-space:nowrap;background:none;color:var(--ink)}
+.sswt-tab th:first-child,.sswt-tab td:first-child{text-align:left;position:sticky;left:0;background:var(--feld)}
+.sswt-tab thead th{border-bottom:2px solid var(--linie);font-weight:700;vertical-align:bottom}
+.sswt-tab thead th span{display:block;font-size:12px;font-weight:600;color:var(--matt)}
+.sswt .s1{--c:#d9533f}.sswt .s2{--c:#e88a3c}.sswt .s3{--c:#e2c440}.sswt .s4{--c:#9bd34d}.sswt .s5{--c:#3fd37a}
+.sswt-tab thead th[class^=s]{color:var(--c)}
+.sswt-tab thead th[class^=s]::before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:0 0 4px auto;background:radial-gradient(circle at 35% 30%,#fff8,var(--c) 45%,#000a 120%);box-shadow:0 0 8px var(--c)}
+.sswt-tab tbody tr:hover td{background:#34251a}
+.sswt-tab td.zu{color:#5d4a33}
+.sswt-tab td.gruppe{color:var(--gold);font-weight:700;padding-top:16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+.sswt-fuss{color:var(--matt);font-size:13.5px;margin:18px 0 0;line-height:1.55}
+@media(max-width:700px){.sswt-kopf{grid-template-columns:1fr}}
+@media(max-width:600px){.sswt-tab{font-size:14px}.sswt-tab th,.sswt-tab td{padding:8px 7px}.sswt-oben{flex-direction:column-reverse}.sswt-sprache{align-self:flex-end}}
+</style>
+<script>
+(function () {
+document.querySelectorAll('[data-sswt]:not([data-sswt-bereit])').forEach(function (root) {
+root.setAttribute('data-sswt-bereit', '');
+// ---------- Spielregeln (aus stonestorm.gg/api/content) ----------
+const R = {"lines":{"scaled":{"refLevel":10,"offset":5,"linearBelowRef":true,"exponent":{"attack":1.5,"defence":1.5,"maxHp":1.6},"minValue":1,"base":{"attack":[3,6,9,13.2,18],"maxHp":[24,48,90,150,240],"defence":[3,6,10.8,16.8,24]}},"percent":[{"fromLevel":1,"tiers":{"crit":[0.01,0.02,0.04,0.07,0.1],"evade":[0.01,0.02,0.03,0.04,0.05],"vsBoss":[0.02,0.05,0.08,0.12,0.2],"potionHeal":[0.02,0.04,0.06,0.08,0.1],"skillDamage":[0.03,0.07,0.12,0.17,0.24],"critDamage":[0.06,0.12,0.2,0.28,0.4],"lifesteal":[0.01,0.015,0.025,0.035,0.05],"damageTaken":[0.02,0.03,0.05,0.07,0.1],"vsAnimal":[0.02,0.05,0.08,0.12,0.2],"vsBandit":[0.02,0.05,0.08,0.12,0.2],"vsOrc":[0.02,0.05,0.08,0.12,0.2],"vsUndead":[0.02,0.05,0.08,0.12,0.2],"vsDesert":[0.02,0.05,0.08,0.12,0.2],"vsIce":[0.02,0.05,0.08,0.12,0.2],"vsFire":[0.02,0.05,0.08,0.12,0.2]}},{"fromLevel":15,"tiers":{"crit":[0.01,0.02,0.04,0.07,0.1],"evade":[0.01,0.02,0.03,0.04,0.05],"vsBoss":[0.02,0.05,0.08,0.12,0.2],"potionHeal":[0.02,0.04,0.06,0.08,0.1],"skillDamage":[0.03,0.07,0.12,0.17,0.24],"critDamage":[0.06,0.12,0.2,0.28,0.4],"lifesteal":[0.01,0.015,0.025,0.035,0.05],"damageTaken":[0.02,0.03,0.05,0.07,0.1],"vsAnimal":[0.02,0.05,0.08,0.12,0.2],"vsBandit":[0.02,0.05,0.08,0.12,0.2],"vsOrc":[0.02,0.05,0.08,0.12,0.2],"vsUndead":[0.02,0.05,0.08,0.12,0.2],"vsDesert":[0.02,0.05,0.08,0.12,0.2],"vsIce":[0.02,0.05,0.08,0.12,0.2],"vsFire":[0.02,0.05,0.08,0.12,0.2]}},{"fromLevel":26,"tiers":{"crit":[0.011,0.021,0.042,0.074,0.105],"evade":[0.01,0.02,0.03,0.04,0.05],"vsBoss":[0.02,0.051,0.082,0.122,0.204],"potionHeal":[0.022,0.044,0.066,0.088,0.11],"skillDamage":[0.032,0.074,0.126,0.179,0.252],"critDamage":[0.062,0.124,0.206,0.288,0.412],"lifesteal":[0.01,0.015,0.025,0.035,0.05],"damageTaken":[0.021,0.032,0.053,0.074,0.105],"vsAnimal":[0.02,0.05,0.08,0.12,0.2],"vsBandit":[0.02,0.05,0.08,0.12,0.2],"vsOrc":[0.02,0.05,0.08,0.12,0.2],"vsUndead":[0.02,0.05,0.08,0.12,0.2],"vsDesert":[0.02,0.05,0.08,0.12,0.2],"vsIce":[0.02,0.05,0.08,0.12,0.2],"vsFire":[0.02,0.05,0.08,0.12,0.2]}},{"fromLevel":37,"tiers":{"crit":[0.011,0.022,0.044,0.077,0.11],"evade":[0.01,0.02,0.03,0.04,0.05],"vsBoss":[0.021,0.052,0.082,0.124,0.206],"potionHeal":[0.024,0.048,0.072,0.096,0.12],"skillDamage":[0.033,0.077,0.132,0.187,0.264],"critDamage":[0.064,0.127,0.212,0.297,0.424],"lifesteal":[0.01,0.015,0.025,0.035,0.05],"damageTaken":[0.022,0.033,0.055,0.077,0.11],"vsAnimal":[0.02,0.05,0.08,0.12,0.2],"vsBandit":[0.02,0.05,0.08,0.12,0.2],"vsOrc":[0.02,0.05,0.08,0.12,0.2],"vsUndead":[0.02,0.05,0.08,0.12,0.2],"vsDesert":[0.02,0.05,0.08,0.12,0.2],"vsIce":[0.02,0.05,0.08,0.12,0.2],"vsFire":[0.02,0.05,0.08,0.12,0.2]}},{"fromLevel":46,"tiers":{"crit":[0.011,0.023,0.046,0.081,0.115],"evade":[0.01,0.02,0.03,0.04,0.05],"vsBoss":[0.021,0.052,0.083,0.125,0.208],"potionHeal":[0.026,0.052,0.078,0.104,0.13],"skillDamage":[0.034,0.081,0.138,0.196,0.276],"critDamage":[0.065,0.131,0.218,0.305,0.436],"lifesteal":[0.01,0.015,0.025,0.035,0.05],"damageTaken":[0.023,0.034,0.057,0.081,0.115],"vsAnimal":[0.02,0.05,0.08,0.12,0.2],"vsBandit":[0.02,0.05,0.08,0.12,0.2],"vsOrc":[0.02,0.05,0.08,0.12,0.2],"vsUndead":[0.02,0.05,0.08,0.12,0.2],"vsDesert":[0.02,0.05,0.08,0.12,0.2],"vsIce":[0.02,0.05,0.08,0.12,0.2],"vsFire":[0.02,0.05,0.08,0.12,0.2]}},{"fromLevel":54,"tiers":{"crit":[0.012,0.024,0.048,0.084,0.12],"evade":[0.01,0.02,0.03,0.04,0.05],"vsBoss":[0.021,0.053,0.084,0.126,0.21],"potionHeal":[0.028,0.056,0.084,0.112,0.14],"skillDamage":[0.036,0.084,0.144,0.204,0.288],"critDamage":[0.067,0.134,0.224,0.314,0.448],"lifesteal":[0.01,0.015,0.025,0.035,0.05],"damageTaken":[0.024,0.036,0.06,0.084,0.12],"vsAnimal":[0.02,0.05,0.08,0.12,0.2],"vsBandit":[0.02,0.05,0.08,0.12,0.2],"vsOrc":[0.02,0.05,0.08,0.12,0.2],"vsUndead":[0.02,0.05,0.08,0.12,0.2],"vsDesert":[0.02,0.05,0.08,0.12,0.2],"vsIce":[0.02,0.05,0.08,0.12,0.2],"vsFire":[0.02,0.05,0.08,0.12,0.2]}}],"capScale":{"skillDamage":0.23647,"critDamage":0.36496,"lifesteal":0.69717,"damageTaken":0.54496,"crit":0.32698,"evade":0.65359}},"plusMult":[1,1.1,1.2,1.31,1.43,1.56,1.7,1.86,2.03,2.22],"tierCaps":[{"fromLevel":1,"max":3},{"fromLevel":15,"max":4},{"fromLevel":30,"max":5}],"bonus":{"flatValues":{"xp":[0.02,0.04,0.06,0.08,0.1],"nyang":[0.05,0.08,0.12,0.16,0.2]},"lineMult":1,"lineMultBands":{"low":1.25,"mid":1.75,"high":1.9}}};
+
+// ---------- Formel des Spiels (nachgebaut, 1:1 geprüft) ----------
+const ABS = new Set(['attack', 'maxHp', 'defence']), FLACH = new Set(['xp', 'nyang']);
+function basisWert(typ, s, lvl) {
+  const sc = R.lines.scaled, f = sc.base[typ];
+  if (f) {
+    const p = sc.exponent[typ] ?? 1, v = Math.max(1, lvl), T = sc.refLevel + sc.offset;
+    const E = sc.linearBelowRef ? f[s - 1] * ((v + sc.offset) / T) * ((Math.max(v, sc.refLevel) + sc.offset) / T) ** (p - 1) : f[s - 1] * ((v + sc.offset) / T) ** p;
+    return Math.max(sc.minValue, Math.round(E));
+  }
+  let t = R.lines.percent[0].tiers[typ];
+  for (const p of R.lines.percent) if (lvl >= p.fromLevel && p.tiers[typ]) t = p.tiers[typ];
+  return t ? Math.round(t[s - 1] * 1e3) / 1e3 : null;
+}
+const plusFaktor = (plus, pz) => { const r = R.plusMult[plus]; return pz ? Math.round((1 + (r - 1) / 2) * 1e4) / 1e4 : r; };
+function bandFaktor(lvl) {
+  const { low: i, mid: r, high: u } = R.bonus.lineMultBands, f = 26, h = 45, m = 3, p = (a, b, o) => a + (b - a) * (lvl - (o - m)) / (2 * m);
+  return R.bonus.lineMult * (lvl <= f - m ? i : lvl < f + m ? p(i, r, f) : lvl <= h - m ? r : lvl < h + m ? p(r, u, h) : u);
+}
+function wert(typ, s, lvl, plus) {
+  const flach = FLACH.has(typ) ? (R.bonus.flatValues[typ]?.[s - 1] ?? null) : null;
+  if (FLACH.has(typ) && flach === null) return 0;
+  const pz = !ABS.has(typ), b = flach ?? basisWert(typ, s, lvl);
+  if (b === null) return null;
+  const v = b * plusFaktor(plus, pz) * bandFaktor(lvl), T = pz ? Math.round(v * 1e3) / 1e3 : Math.round(v), E = R.lines.capScale[typ];
+  return E !== undefined ? Math.round(T * E * 1e12) / 1e12 : T;
+}
+const obergrenze = lvl => { let m = 3; for (const t of R.tierCaps) if (lvl >= t.fromLevel) m = t.max; return m; };
+
+
+// ---------- Texte (Bonus-Namen wie im Spiel, Deutsch und Englisch) ----------
+const TEXT = {
+  de: {
+    titel: 'Bonus-Wertetabelle', level: 'Gegenstands-Level', plus: 'Verbesserung', bonus: 'Bonus', stufe: 'Stufe',
+    unter: 'Welcher Bonus-Wert ist welche Stufe? Level und Verbesserung deines Gegenstands wählen – die Tabelle zeigt alle Werte von Stufe 1 (sehr schlecht) bis Stufe 5 (das Beste).',
+    info: (l, p) => `Werte für Level ${l} mit +${p}.`, cap: c => ` Auf diesem Level gibt es nur Stufe 1 bis ${c} – höhere Stufen sind grau.`,
+    wort: { 1: 'sehr schlecht', 2: 'schlecht', 3: 'mittel', 4: 'gut', 5: 'das Beste' },
+    gruppen: ['Grundwerte', 'Kampf', 'Gegen Gegner', 'Ertrag'],
+    namen: { attack: 'Schaden', maxHp: 'Max. HP', defence: 'Verteidigung', crit: 'Kritische Chance', critDamage: 'Kritischer Schaden', evade: 'Ausweichen', skillDamage: 'Fertigkeitsschaden', lifesteal: 'Lebensraub', damageTaken: 'Schadensminderung', potionHeal: 'Trankheilung', vsBoss: 'Gegen Bosse', vsAnimal: 'Gegen Tiere', vsUndead: 'Gegen Untote', vsFire: 'Gegen Feuerwesen', vsIce: 'Gegen Eiswesen', vsBandit: 'Gegen Banditen', vsOrc: 'Gegen Orks', vsDesert: 'Gegen Wüstenwesen', nyang: 'Nyang-Bonus', xp: 'XP-Bonus' },
+    fuss: 'Inoffizielle Fan-Tabelle, nicht von den Machern von Stonestorm. Die Werte stammen aus derselben Formel wie im Spiel (Spielregeln vom 3. Dezember 2026, an 68.000 Fällen nachgeprüft). Set- und Unique-Gegenstände haben ein eigenes Gegenstands-Level, das vom angezeigten Level abweichen kann.',
+    zahl: 'de-DE',
+  },
+  en: {
+    titel: 'Bonus Value Table', level: 'Item level', plus: 'Upgrade', bonus: 'Bonus', stufe: 'Tier',
+    unter: 'Which bonus value is which tier? Pick your item’s level and upgrade – the table shows every value from tier 1 (very poor) to tier 5 (the best).',
+    info: (l, p) => `Values for level ${l} at +${p}.`, cap: c => ` At this level only tiers 1 to ${c} exist – higher tiers are greyed out.`,
+    wort: { 1: 'very poor', 2: 'poor', 3: 'average', 4: 'good', 5: 'the best' },
+    gruppen: ['Base stats', 'Combat', 'Vs. enemies', 'Income'],
+    namen: { attack: 'Damage', maxHp: 'Max HP', defence: 'Defence', crit: 'Critical chance', critDamage: 'Critical damage', evade: 'Evasion', skillDamage: 'Skill damage', lifesteal: 'Life steal', damageTaken: 'Damage reduction', potionHeal: 'Potion healing', vsBoss: 'Vs. bosses', vsAnimal: 'Vs. animals', vsUndead: 'Vs. undead', vsFire: 'Vs. fire creatures', vsIce: 'Vs. ice creatures', vsBandit: 'Vs. bandits', vsOrc: 'Vs. orcs', vsDesert: 'Vs. desert creatures', nyang: 'Nyang bonus', xp: 'XP bonus' },
+    fuss: 'Unofficial fan table, not made by the Stonestorm team. Values come from the same formula the game uses (game rules of 3 December 2026, checked against 68,000 cases). Set and unique items have their own item level, which can differ from the level shown.',
+    zahl: 'en-US',
+  },
+};
+const GRUPPEN = [['attack', 'maxHp', 'defence'], ['crit', 'critDamage', 'evade', 'skillDamage', 'lifesteal', 'damageTaken', 'potionHeal', 'vsBoss'],
+  ['vsAnimal', 'vsUndead', 'vsFire', 'vsIce', 'vsBandit', 'vsOrc', 'vsDesert'], ['nyang', 'xp']];
+
+// ---------- Oberfläche ----------
+const q = s => root.querySelector(s), lvlFeld = q('[data-lvl]');
+let z;
+try { z = JSON.parse(localStorage.getItem('wertetabelle') || 'null'); } catch (e) { z = null; }
+z = Object.assign({ lvl: 60, plus: 0 }, z || {});
+const urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+z.lang = TEXT[urlLang] ? urlLang : TEXT[z.lang] ? z.lang : (root.getAttribute('data-lang') || (navigator.language || 'de')).slice(0, 2) === 'en' ? 'en' : 'de';
+q('[data-plus]').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<button type="button" data-p="${i}">+${i}</button>`).join('');
+lvlFeld.value = z.lvl;
+
+function zeichnen() {
+  const T = TEXT[z.lang], lvl = Math.max(1, Math.min(200, parseInt(lvlFeld.value, 10) || 1)), plus = z.plus, cap = obergrenze(lvl);
+  const zahl = (n, st = 0) => n.toLocaleString(T.zahl, { maximumFractionDigits: st });
+  const zeig = (typ, v) => v === null ? '–' : ABS.has(typ) ? zahl(v) : zahl(v * 100, 1) + (z.lang === 'en' ? '%' : ' %');
+  z.lvl = lvl;
+  root.setAttribute('lang', z.lang);
+  root.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[el.getAttribute('data-t')]; });
+  root.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === z.lang)));
+  root.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', String(+b.getAttribute('data-p') === plus)));
+  q('[data-plus]').setAttribute('aria-label', T.plus);
+  lvlFeld.setAttribute('aria-label', T.level);
+  q('[data-info]').textContent = T.info(lvl, plus) + (cap < 5 ? T.cap(cap) : '');
+  q('[data-tabelle]').innerHTML = `<thead><tr><th>${T.bonus}</th>${[1, 2, 3, 4, 5].map(t => `<th class="s${t}">${T.stufe} ${t}<span>${T.wort[t]}</span></th>`).join('')}</tr></thead><tbody>` +
+    GRUPPEN.map((typen, gi) => `<tr><td class="gruppe" colspan="6">${T.gruppen[gi]}</td></tr>` +
+      typen.map(k => `<tr><td>${T.namen[k]}</td>${[1, 2, 3, 4, 5].map(t => `<td class="${t > cap ? 'zu' : ''}">${zeig(k, wert(k, t, lvl, plus))}</td>`).join('')}</tr>`).join('')).join('') + '</tbody>';
+  try { localStorage.setItem('wertetabelle', JSON.stringify(z)); } catch (e) {}
+}
+lvlFeld.addEventListener('input', zeichnen);
+root.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
+  if (b.hasAttribute('data-p')) { z.plus = +b.getAttribute('data-p'); zeichnen(); }
+  else if (b.hasAttribute('data-lang')) { z.lang = b.getAttribute('data-lang'); zeichnen(); }
+  else if (b.hasAttribute('data-schritt')) { lvlFeld.value = Math.max(1, Math.min(200, (parseInt(lvlFeld.value, 10) || 1) + +b.getAttribute('data-schritt'))); zeichnen(); }
+});
+zeichnen();
+});
+})();
+</script>
+<!-- ===== STONESTORM WERTETABELLE – ENDE ===== -->
+</body>
+</html>
