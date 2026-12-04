@@ -15,7 +15,7 @@
       <div>
         <h1 class="sh-h" data-t="titel"></h1>
         <p class="sh-gilde" data-t="gilde"></p>
-        <p class="sh-link"><a href="./" data-t="zurWT"></a></p>
+        <p class="sh-link"><a href="./" data-t="zurStart"></a> · <a href="wertetabelle.html" data-t="zurWT"></a> · <a href="begleiter.html" data-t="zumBG"></a></p>
       </div>
     </div>
     <div class="sh-sprache" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
@@ -181,7 +181,7 @@ const chance = (L, segen, glueck) => helfer(L, segen, glueck).total;
 // ---------- Texte ----------
 const TEXT = {
   de: {
-    titel: 'Sturmherz-Rechner', gilde: 'Nur für Mitglieder von Crit Happens – bitte den Link nicht weitergeben', zurWT: '← Zur Bonus-Wertetabelle',
+    titel: 'Sturmherz-Rechner', gilde: 'Nur für Mitglieder von Crit Happens – bitte den Link nicht weitergeben', zurStart: '← Alle Tools', zurWT: 'Bonus-Wertetabelle', zumBG: 'Begleiter-Rechner',
     steinWahl: 'Welcher Stein?', wegTitel: 'Von welcher Stufe bis wohin?', von: 'Jetzt', bis: 'Ziel',
     extrasZu: '+ Segen oder Glückserz benutzen?', extrasAuf: '− Segen / Glückserz ausblenden', extrasAn: (s, g) => `✓ Mit ${s ? s + '× Segen' : ''}${s && g ? ' + ' : ''}${g ? 'Glückserz' : ''} – ändern`,
     segen: 'Alchemistensegen', glueck: 'Glückserz',
@@ -213,7 +213,7 @@ const TEXT = {
     zahl: 'de-DE',
   },
   en: {
-    titel: 'Storm Heart Calculator', gilde: 'For Crit Happens members only – please do not share this link', zurWT: '← To the bonus value table',
+    titel: 'Storm Heart Calculator', gilde: 'For Crit Happens members only – please do not share this link', zurStart: '← All tools', zurWT: 'Bonus value table', zumBG: 'Companion calculator',
     steinWahl: 'Which stone?', wegTitel: 'From which level to where?', von: 'Now', bis: 'Goal',
     extrasZu: '+ Use blessings or luck ore?', extrasAuf: '− Hide blessings / luck ore', extrasAn: (s, g) => `✓ With ${s ? s + '× blessing' : ''}${s && g ? ' + ' : ''}${g ? 'luck ore' : ''} – change`,
     segen: 'Alchemist blessing', glueck: 'Luck ore',
