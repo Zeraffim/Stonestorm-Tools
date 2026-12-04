@@ -17,6 +17,7 @@
         <h2 class="sswt-h" data-t="titel"></h2>
         <p class="sswt-gilde" data-t="gilde"></p>
         <p class="sswt-unter" data-t="unter"></p>
+        <p class="sswt-link"><a href="sturmherz.html" data-t="zumSH"></a></p>
       </div>
     </div>
     <div class="sswt-sprache" role="group" aria-label="Sprache / Language">
@@ -149,6 +150,7 @@
 .sswt-logo{width:110px;height:auto;flex:none;filter:drop-shadow(0 6px 14px #000a)}
 .sswt-h{font:700 clamp(24px,4.5vw,36px)/1.1 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.02em;margin:0 0 6px;color:var(--gold);text-transform:none}
 .sswt-gilde{display:inline-block;margin:0 0 6px!important;padding:2px 10px;border:1px solid #8a2a1c;border-radius:12px;background:#3a120c;color:#ffb39f;font-size:13px;font-weight:600}
+.sswt-link{margin-top:6px!important;font-size:14.5px}.sswt-link a{color:var(--gold);font-weight:600}
 .sswt-unter{color:var(--matt);max-width:56ch;font-size:15.5px}
 .sswt-sprache{display:flex;border:1px solid var(--linie);border-radius:10px;overflow:hidden;flex:none}
 .sswt-sprache button{min-width:48px;min-height:44px;border:0;background:var(--feld2);color:var(--matt);font-weight:700;padding:0 10px;border-radius:0}
@@ -378,7 +380,7 @@ const NAMEN_DE = { attack: 'Schaden', maxHp: 'Max. HP', defence: 'Verteidigung',
 const NAMEN_EN = { attack: 'Damage', maxHp: 'Max HP', defence: 'Defence', crit: 'Critical chance', critDamage: 'Critical damage', evade: 'Evasion', skillDamage: 'Skill damage', lifesteal: 'Life steal', damageTaken: 'Damage re­duction', potionHeal: 'Potion healing', vsBoss: 'Vs. bosses', vsAnimal: 'Vs. animals', vsUndead: 'Vs. undead', vsFire: 'Vs. fire creatures', vsIce: 'Vs. ice creatures', vsBandit: 'Vs. bandits', vsOrc: 'Vs. orcs', vsDesert: 'Vs. desert crea­tures', nyang: 'Nyang bonus', xp: 'XP bonus' };
 const TEXT = {
   de: {
-    titel: 'Bonus-Wertetabelle', gilde: 'Nur für Mitglieder von Crit Happens – bitte den Link nicht weitergeben',
+    zumSH: 'Neu: Sturmherz-Rechner →', titel: 'Bonus-Wertetabelle', gilde: 'Nur für Mitglieder von Crit Happens – bitte den Link nicht weitergeben',
     unter: 'Bonus-Werte, Stufen, Würfel-Chancen und Kosten für deine Ausrüstung – mit derselben Formel wie im Spiel.',
     deinTeil: 'Dein Gegenstand', level: 'Gegenstands-Level', plus: 'Verbesserung', teil: 'Teil', selten: 'Seltenheit', bonus: 'Bonus', stufe: 'Stufe',
     tabs: { werte: 'Werte', bewerten: 'Bewerten', kosten: 'Würfeln & Kosten' },
@@ -454,7 +456,7 @@ const TEXT = {
     zahl: 'de-DE',
   },
   en: {
-    titel: 'Bonus Value Table', gilde: 'For Crit Happens members only – please do not share this link',
+    zumSH: 'New: Storm Heart calculator →', titel: 'Bonus Value Table', gilde: 'For Crit Happens members only – please do not share this link',
     unter: 'Bonus values, tiers, roll chances and costs for your gear – using the same formula as the game.',
     deinTeil: 'Your item', level: 'Item level', plus: 'Upgrade', teil: 'Slot', selten: 'Rarity', bonus: 'Bonus', stufe: 'Tier',
     tabs: { werte: 'Values', bewerten: 'Rate item', kosten: 'Rolls & cost' },
