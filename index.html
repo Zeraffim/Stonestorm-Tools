@@ -21,11 +21,22 @@
   <div class="sswt-karte">
     <div class="sswt-kopf">
       <label class="sswt-label"><span data-t="level"></span>
-        <span class="sswt-stepper"><button type="button" data-schritt="-1" aria-label="−">−</button><input data-lvl type="number" inputmode="numeric" min="1" max="200"><button type="button" data-schritt="1" aria-label="+">+</button></span>
+        <span class="sswt-stepper"><button type="button" data-schritt="-1" aria-label="−">−</button><select data-lvl></select><button type="button" data-schritt="1" aria-label="+">+</button></span>
       </label>
       <div><span class="sswt-label" data-t="plus"></span><div class="sswt-plus" data-plus role="group"></div></div>
+      <label class="sswt-label"><span data-t="teil"></span><select class="sswt-sel" data-teil></select></label>
+      <div><span class="sswt-label" data-t="selten"></span><div class="sswt-plus sswt-rar" data-rar role="group"></div></div>
     </div>
     <p class="sswt-hinweis" data-info></p>
+    <label class="sswt-check"><input type="checkbox" data-next> <span data-t="naechste"></span></label>
+  </div>
+  <div class="sswt-karte sswt-mein">
+    <div class="sswt-label sswt-mein-t" data-t="meinTitel"></div>
+    <div class="sswt-mein-reihe">
+      <select class="sswt-sel" data-mtyp></select>
+      <input class="sswt-sel" data-mwert type="text" inputmode="decimal" autocomplete="off">
+    </div>
+    <p class="sswt-ergebnis" data-merg aria-live="polite"></p>
   </div>
   <div class="sswt-karte"><div class="sswt-scroll"><table class="sswt-tab" data-tabelle></table></div></div>
   <p class="sswt-fuss" data-t="fuss"></p>
@@ -47,13 +58,29 @@
 .sswt-kopf{display:grid;grid-template-columns:190px 1fr;gap:12px 16px;align-items:end}
 .sswt-stepper{display:flex;gap:4px}
 .sswt-stepper button{min-width:44px;min-height:44px;border-radius:9px;border:1px solid var(--linie);background:#20160c;color:var(--gold);font-size:20px;font-weight:700;padding:0}
-.sswt-stepper input{width:90px;flex:1;min-height:44px;text-align:center;font:700 18px "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#20160c;border:1px solid var(--linie);border-radius:9px;padding:4px;margin:0;-moz-appearance:textfield}
-.sswt-stepper input::-webkit-inner-spin-button,.sswt-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.sswt input:focus,.sswt button:focus-visible{outline:2px solid var(--glut);outline-offset:2px}
+.sswt-stepper select{width:90px;flex:1;min-height:44px;text-align:center;text-align-last:center;font:700 18px "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#20160c;border:1px solid var(--linie);border-radius:9px;padding:4px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.sswt-stepper select option{background:#20160c;color:var(--ink);font-weight:600}
+.sswt-stepper button:disabled{opacity:.35;cursor:default}
+.sswt select:focus,.sswt button:focus-visible{outline:2px solid var(--glut);outline-offset:2px}
 .sswt-plus{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .sswt-plus button{flex:1 0 36px;min-height:44px;border-radius:9px;border:1px solid var(--linie);background:#20160c;color:var(--matt);font-weight:600;font-size:15px;padding:0}
 .sswt-plus button[aria-pressed=true]{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
 .sswt-hinweis{font-size:14px;color:var(--matt);margin:10px 0 0}
+.sswt-sel{width:100%;min-height:44px;font:600 16px "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#20160c;border:1px solid var(--linie);border-radius:9px;padding:6px 10px;margin:0}
+.sswt-sel option{background:#20160c;color:var(--ink)}
+.sswt-sel:focus{outline:2px solid var(--glut);outline-offset:2px}
+.sswt-rar button{flex:1 0 70px}
+.sswt-check{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--matt);cursor:pointer;min-height:32px}
+.sswt-check input{width:18px;height:18px;accent-color:var(--gold);margin:0}
+.sswt-mein-t{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
+.sswt-mein-reihe{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.sswt-ergebnis{margin:10px 0 0;font-size:15.5px;min-height:1.5em}
+.sswt-ergebnis b{color:var(--c,var(--gold))}
+.sswt-ergebnis small{display:block;color:var(--matt);font-size:13.5px}
+.sswt-tab tr.chance td,.sswt-tab tr.chance th{font-size:13px;color:var(--matt);font-weight:600;border-bottom:2px solid var(--linie);padding-top:4px}
+.sswt-tab td.treffer{background:color-mix(in srgb,var(--c) 28%,transparent)!important;box-shadow:inset 0 0 0 2px var(--c);border-radius:6px;font-weight:700}
+.sswt-tab td i{display:block;font-style:normal;font-size:12px;color:var(--matt)}
+.sswt-tab td.weg{color:#5d4a33}
 .sswt-scroll{overflow-x:auto}
 .sswt-tab{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;margin:0;border:0;background:none}
 .sswt-tab th,.sswt-tab td{padding:9px 10px;border:0;border-bottom:1px solid #4a3620;text-align:right;white-space:nowrap;background:none;color:var(--ink)}
@@ -67,7 +94,7 @@
 .sswt-tab td.zu{color:#5d4a33}
 .sswt-tab td.gruppe{color:var(--gold);font-weight:700;padding-top:16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
 .sswt-fuss{color:var(--matt);font-size:13.5px;margin:18px 0 0;line-height:1.55}
-@media(max-width:700px){.sswt-kopf{grid-template-columns:1fr}}
+@media(max-width:700px){.sswt-kopf{grid-template-columns:1fr}.sswt-mein-reihe{grid-template-columns:1fr}}
 @media(max-width:600px){.sswt-tab{font-size:14px}.sswt-tab th,.sswt-tab td{padding:8px 7px}.sswt-oben{flex-direction:column-reverse}.sswt-sprache{align-self:flex-end}}
 </style>
 <script>
@@ -105,27 +132,79 @@ function wert(typ, s, lvl, plus) {
 }
 const obergrenze = lvl => { let m = 3; for (const t of R.tierCaps) if (lvl >= t.fromLevel) m = t.max; return m; };
 
+// ---------- Gegenstands-Level, die es im Spiel wirklich gibt (aus content.items und den Set-Familien) ----------
+const TEILE = {weapon:[1,4,8,11,14,18,22,26,30,34,37,41,46,50,54,57,60,67,70],armor:[1,5,8,11,16,21,26,31,37,42,46,50,54,57,60,67,70],helmet:[3,11,16,21,26,32,37,46,54,60,70],shield:[6,11,18,26,31,37,42,46,54,60,70],boots:[4,11,19,26,33,37,46,50,54,60,70],bracelet:[3,11,18,26,37,46,54,60,70],necklace:[5,11,26,31,37,46,54,60,70],earrings:[7,11,21,26,37,46,54,60,70]};
+const SETS = [11, 26, 37, 46, 54, 60, 70], SETTEILE = ['weapon', 'armor', 'helmet', 'bracelet', 'necklace', 'earrings'];
+const LEVEL = [...new Set(Object.values(TEILE).flat().concat(SETS))].sort((a, b) => a - b);
+const levelVon = teil => !teil ? LEVEL : [...new Set(TEILE[teil].concat(SETTEILE.includes(teil) ? SETS : []))].sort((a, b) => a - b);
+const naechstes = (l, liste = LEVEL) => liste.reduce((b, x) => Math.abs(x - l) < Math.abs(b - l) ? x : b, liste[0]);
+
+// ---------- Welche Boni auf welchem Teil (an den Würfel-Chancen des Spiels für 36 Gegenstände geprüft) ----------
+const SCHMUCK = ['bracelet', 'necklace', 'earrings'], SCHUTZ = ['armor', 'helmet', 'shield', 'boots'];
+const NUR_ANGRIFF = ['critDamage', 'skillDamage', 'vsBoss'], NUR_SCHUTZ = ['lifesteal', 'damageTaken'];
+const gibtEs = (typ, teil) => !teil || !(SCHMUCK.includes(teil) && NUR_SCHUTZ.includes(typ)) && !(SCHUTZ.includes(teil) && NUR_ANGRIFF.includes(typ));
+
+// ---------- Chance je Stufe beim Würfeln (content.bonus.tiers + tierLevel, gleiche Rechnung wie im Spiel) ----------
+const SELTEN = {common:{range:[1,3],w:[75,22,3,0,0],n:1},rare:{range:[1,4],w:[60,28,10,2,0],n:2},heroic:{range:[2,5],w:[0,55,32,11,2],n:3},unique:{range:[3,5],w:[0,0,34,33,33],n:4}};
+const TL = {from1: 40, mult1: 0.7, from2: 50, mult2: 0.5, lowT5: 0.1};
+function chancen(rar, lvl) {
+  const r = SELTEN[rar], cap = obergrenze(lvl), m = lvl >= TL.from2 ? TL.mult2 : lvl >= TL.from1 ? TL.mult1 : 1, g = [0, 0, 0, 0, 0];
+  for (let v = r.range[0]; v <= r.range[1]; v++) if (v <= cap) g[v - 1] = r.w[v - 1] * (v >= 4 ? m : 1) * (v === 5 && lvl < TL.from1 ? TL.lowT5 : 1);
+  const s = g.reduce((a, b) => a + b, 0);
+  if (!s) { g[Math.min(r.range[0], cap) - 1] = 1; return g; }
+  return g.map(x => x / s);
+}
 
 // ---------- Texte (Bonus-Namen wie im Spiel, Deutsch und Englisch) ----------
 const TEXT = {
   de: {
-    titel: 'Bonus-Wertetabelle', level: 'Gegenstands-Level', plus: 'Verbesserung', bonus: 'Bonus', stufe: 'Stufe',
+    titel: 'Bonus-Wertetabelle', level: 'Gegenstands-Level', plus: 'Verbesserung', bonus: 'Bonus', stufe: 'Stufe', teil: 'Teil', selten: 'Seltenheit',
     unter: 'Welcher Bonus-Wert ist welche Stufe? Level und Verbesserung deines Gegenstands wählen – die Tabelle zeigt alle Werte von Stufe 1 (sehr schlecht) bis Stufe 5 (das Beste).',
     info: (l, p) => `Werte für Level ${l} mit +${p}.`, cap: c => ` Auf diesem Level gibt es nur Stufe 1 bis ${c} – höhere Stufen sind grau.`,
+    teile: (liste, set) => ` Gegenstände auf diesem Level: ${liste}${set ? ' und Set-Teile' : ''}.`,
+    slot: { weapon: 'Waffe', armor: 'Rüstung', helmet: 'Helm', shield: 'Schild', boots: 'Stiefel', bracelet: 'Armband', necklace: 'Halskette', earrings: 'Ohrringe' },
+    alle: 'alle Teile', alleTeile: 'Alle Teile',
     wort: { 1: 'sehr schlecht', 2: 'schlecht', 3: 'mittel', 4: 'gut', 5: 'das Beste' },
     gruppen: ['Grundwerte', 'Kampf', 'Gegen Gegner', 'Ertrag'],
     namen: { attack: 'Schaden', maxHp: 'Max. HP', defence: 'Verteidigung', crit: 'Kritische Chance', critDamage: 'Kritischer Schaden', evade: 'Ausweichen', skillDamage: 'Fertigkeitsschaden', lifesteal: 'Lebensraub', damageTaken: 'Schadensminderung', potionHeal: 'Trankheilung', vsBoss: 'Gegen Bosse', vsAnimal: 'Gegen Tiere', vsUndead: 'Gegen Untote', vsFire: 'Gegen Feuerwesen', vsIce: 'Gegen Eiswesen', vsBandit: 'Gegen Banditen', vsOrc: 'Gegen Orks', vsDesert: 'Gegen Wüstenwesen', nyang: 'Nyang-Bonus', xp: 'XP-Bonus' },
-    fuss: 'Inoffizielle Fan-Tabelle, nicht von den Machern von Stonestorm. Die Werte stammen aus derselben Formel wie im Spiel (Spielregeln vom 3. Dezember 2026, an 68.000 Fällen nachgeprüft). Set- und Unique-Gegenstände haben ein eigenes Gegenstands-Level, das vom angezeigten Level abweichen kann.',
+    rar: { common: 'Gewöhnlich', rare: 'Selten', heroic: 'Heroisch', unique: 'Mythisch' },
+    zeilen: (r, n) => ` ${r}: ${n} Bonus-Zeile${n > 1 ? 'n' : ''}.`,
+    nurTeil: { schmuck: ' Auf Schmuck gibt es keinen Lebensraub und keine Schadensminderung.', schutz: ' Auf Rüstung, Helm, Schild und Stiefeln gibt es keinen Krit-Schaden, Fertigkeitsschaden und keinen Bonus gegen Bosse.', waffe: ' Auf Waffen kann jeder Bonus kommen.' },
+    gegner: 'Welche „Gegen …“-Boni möglich sind, hängt vom Gebiet ab, aus dem das Teil stammt.',
+    chance: 'Chance beim Würfeln', naechste: 'Wert mit der nächsten Verbesserung zeigen', mit: p => `mit +${p}`,
+    meinTitel: 'Welche Stufe ist mein Wert?', platz: 'Wert, z. B. 7,2',
+    leer: 'Bonus wählen und den Wert von deinem Gegenstand eintippen.',
+    treffer: (t, w) => `Stufe ${t} – ${w}`, anteil: (p, b) => `${p} vom Bestwert (Stufe 5 = ${b})`,
+    andersPlus: (t, p) => `Passt genau zu Stufe ${t} mit +${p} – stimmt deine Verbesserung?`,
+    zwischen: (a, b) => `Liegt zwischen Stufe ${a} und ${b} – stimmen Level und Verbesserung oben?`,
+    drunter: 'Kleiner als Stufe 1 – stimmen Level und Verbesserung oben?', drueber: 'Größer als Stufe 5 – stimmen Level und Verbesserung oben?',
+    keineZahl: 'Bitte eine Zahl eintippen, z. B. 7,2 oder 154.',
+    fuss: 'Inoffizielle Fan-Tabelle, nicht von den Machern von Stonestorm. Die Werte stammen aus derselben Formel wie im Spiel (Spielregeln vom 4. Dezember 2026 geprüft, an 68.000 Fällen nachgeprüft). Zur Auswahl stehen nur die Gegenstands-Level, die es im Spiel wirklich gibt. Die Würfel-Chancen sind mit den Regeln des Spiels gerechnet und stimmen mit den Chancen überein, die das Spiel beim Schmied schickt; beim Teil-Filter wurden 36 echte Gegenstände ab Level 37 geprüft. Set- und Unique-Gegenstände haben ein eigenes Gegenstands-Level, das vom angezeigten Level abweichen kann.',
     zahl: 'de-DE',
   },
   en: {
-    titel: 'Bonus Value Table', level: 'Item level', plus: 'Upgrade', bonus: 'Bonus', stufe: 'Tier',
+    titel: 'Bonus Value Table', level: 'Item level', plus: 'Upgrade', bonus: 'Bonus', stufe: 'Tier', teil: 'Slot', selten: 'Rarity',
     unter: 'Which bonus value is which tier? Pick your item’s level and upgrade – the table shows every value from tier 1 (very poor) to tier 5 (the best).',
     info: (l, p) => `Values for level ${l} at +${p}.`, cap: c => ` At this level only tiers 1 to ${c} exist – higher tiers are greyed out.`,
+    teile: (liste, set) => ` Items at this level: ${liste}${set ? ' and set pieces' : ''}.`,
+    slot: { weapon: 'weapon', armor: 'armour', helmet: 'helmet', shield: 'shield', boots: 'boots', bracelet: 'bracelet', necklace: 'necklace', earrings: 'earrings' },
+    alle: 'all slots', alleTeile: 'All slots',
     wort: { 1: 'very poor', 2: 'poor', 3: 'average', 4: 'good', 5: 'the best' },
     gruppen: ['Base stats', 'Combat', 'Vs. enemies', 'Income'],
     namen: { attack: 'Damage', maxHp: 'Max HP', defence: 'Defence', crit: 'Critical chance', critDamage: 'Critical damage', evade: 'Evasion', skillDamage: 'Skill damage', lifesteal: 'Life steal', damageTaken: 'Damage reduction', potionHeal: 'Potion healing', vsBoss: 'Vs. bosses', vsAnimal: 'Vs. animals', vsUndead: 'Vs. undead', vsFire: 'Vs. fire creatures', vsIce: 'Vs. ice creatures', vsBandit: 'Vs. bandits', vsOrc: 'Vs. orcs', vsDesert: 'Vs. desert creatures', nyang: 'Nyang bonus', xp: 'XP bonus' },
-    fuss: 'Unofficial fan table, not made by the Stonestorm team. Values come from the same formula the game uses (game rules of 3 December 2026, checked against 68,000 cases). Set and unique items have their own item level, which can differ from the level shown.',
+    rar: { common: 'Common', rare: 'Rare', heroic: 'Heroic', unique: 'Mythic' },
+    zeilen: (r, n) => ` ${r}: ${n} bonus line${n > 1 ? 's' : ''}.`,
+    nurTeil: { schmuck: ' Jewellery never gets life steal or damage reduction.', schutz: ' Armour, helmets, shields and boots never get critical damage, skill damage or vs. bosses.', waffe: ' Weapons can get every bonus.' },
+    gegner: 'Which “vs.” bonuses are possible depends on the area the item comes from.',
+    chance: 'Chance per roll', naechste: 'Show value with the next upgrade', mit: p => `at +${p}`,
+    meinTitel: 'Which tier is my value?', platz: 'Value, e.g. 7.2',
+    leer: 'Pick a bonus and type the value from your item.',
+    treffer: (t, w) => `Tier ${t} – ${w}`, anteil: (p, b) => `${p} of the best value (tier 5 = ${b})`,
+    andersPlus: (t, p) => `Matches tier ${t} at +${p} exactly – is your upgrade right?`,
+    zwischen: (a, b) => `Between tier ${a} and ${b} – are level and upgrade above right?`,
+    drunter: 'Below tier 1 – are level and upgrade above right?', drueber: 'Above tier 5 – are level and upgrade above right?',
+    keineZahl: 'Please type a number, e.g. 7.2 or 154.',
+    fuss: 'Unofficial fan table, not made by the Stonestorm team. Values come from the same formula the game uses (game rules checked on 4 December 2026, verified against 68,000 cases). Only item levels that actually exist in the game can be picked. Roll chances use the game’s rules and match the odds the game sends at the forge; the slot filter was checked on 36 real items from level 37. Set and unique items have their own item level, which can differ from the level shown.',
     zahl: 'en-US',
   },
 };
@@ -133,17 +212,50 @@ const GRUPPEN = [['attack', 'maxHp', 'defence'], ['crit', 'critDamage', 'evade',
   ['vsAnimal', 'vsUndead', 'vsFire', 'vsIce', 'vsBandit', 'vsOrc', 'vsDesert'], ['nyang', 'xp']];
 
 // ---------- Oberfläche ----------
-const q = s => root.querySelector(s), lvlFeld = q('[data-lvl]');
+const q = s => root.querySelector(s), lvlFeld = q('[data-lvl]'), teilFeld = q('[data-teil]'), mTyp = q('[data-mtyp]'), mWert = q('[data-mwert]');
 let z;
 try { z = JSON.parse(localStorage.getItem('wertetabelle') || 'null'); } catch (e) { z = null; }
-z = Object.assign({ lvl: 60, plus: 0 }, z || {});
+z = Object.assign({ lvl: 60, plus: 0, teil: '', rar: 'heroic', next: false, mtyp: 'crit', mwert: '' }, z || {});
+if (!SELTEN[z.rar]) z.rar = 'heroic';
+if (z.teil && !TEILE[z.teil]) z.teil = '';
 const urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
 z.lang = TEXT[urlLang] ? urlLang : TEXT[z.lang] ? z.lang : (root.getAttribute('data-lang') || (navigator.language || 'de')).slice(0, 2) === 'en' ? 'en' : 'de';
 q('[data-plus]').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<button type="button" data-p="${i}">+${i}</button>`).join('');
-lvlFeld.value = z.lvl;
+q('[data-rar]').innerHTML = Object.keys(SELTEN).map(r => `<button type="button" data-r="${r}"></button>`).join('');
+q('[data-next]').checked = !!z.next;
+mWert.value = z.mwert || '';
+
+// Wert eintippen -> passende Stufe finden
+function meinErgebnis(T, lvl, plus, zeig) {
+  const typ = z.mtyp, roh = String(z.mwert || '').trim();
+  if (!roh) return { html: T.leer };
+  const pz = !ABS.has(typ), sauber = roh.replace(/[\s%+]/g, '');
+  const x0 = parseFloat(pz ? sauber.replace(',', '.') : sauber.replace(/[.,]/g, ''));
+  if (!isFinite(x0)) return { html: T.keineZahl };
+  const x = pz ? x0 / 100 : x0, tol = pz ? 0.00051 : 0.51;
+  const v = [1, 2, 3, 4, 5].map(t => wert(typ, t, lvl, plus));
+  const best = v[4], anteil = best ? zahl0(x / best * 100, T) + (z.lang === 'en' ? '%' : ' %') : '';
+  const t = v.findIndex(w => w !== null && Math.abs(w - x) <= tol) + 1;
+  if (t) return { t, html: `<b class="s${t}" style="color:var(--c)">${T.treffer(t, T.wort[t])}</b><small>${T.anteil(anteil, zeig(typ, best))}</small>` };
+  for (let p = 0; p <= 9; p++) for (let s = 1; s <= 5; s++) { const w = wert(typ, s, lvl, p); if (p !== plus && w !== null && Math.abs(w - x) <= tol) return { html: `${T.andersPlus(s, p)}<small>${T.anteil(anteil, zeig(typ, best))}</small>` }; }
+  let text = x < v[0] ? T.drunter : x > best ? T.drueber : '';
+  if (!text) { const a = v.findIndex((w, i) => x > w && x < v[i + 1]) + 1; text = T.zwischen(a, a + 1); }
+  return { html: `${text}<small>${T.anteil(anteil, zeig(typ, best))}</small>` };
+}
+const zahl0 = (n, T) => n.toLocaleString(T.zahl, { maximumFractionDigits: 0 });
 
 function zeichnen() {
-  const T = TEXT[z.lang], lvl = Math.max(1, Math.min(200, parseInt(lvlFeld.value, 10) || 1)), plus = z.plus, cap = obergrenze(lvl);
+  const T = TEXT[z.lang], liste = levelVon(z.teil);
+  if (lvlFeld.options.length !== liste.length || lvlFeld.getAttribute('data-fuer') !== z.teil) {
+    const alt = parseInt(lvlFeld.value, 10) || z.lvl || 60;
+    lvlFeld.innerHTML = liste.map(l => `<option value="${l}">${l}</option>`).join('');
+    lvlFeld.setAttribute('data-fuer', z.teil);
+    lvlFeld.value = String(naechstes(alt, liste));
+  }
+  const lvl = naechstes(parseInt(lvlFeld.value, 10) || 1, liste), plus = z.plus, cap = obergrenze(lvl), li = liste.indexOf(lvl);
+  const slots = Object.keys(TEILE).filter(s => TEILE[s].includes(lvl));
+  q('[data-schritt="-1"]').disabled = li <= 0;
+  q('[data-schritt="1"]').disabled = li >= liste.length - 1;
   const zahl = (n, st = 0) => n.toLocaleString(T.zahl, { maximumFractionDigits: st });
   const zeig = (typ, v) => v === null ? '–' : ABS.has(typ) ? zahl(v) : zahl(v * 100, 1) + (z.lang === 'en' ? '%' : ' %');
   z.lvl = lvl;
@@ -151,20 +263,51 @@ function zeichnen() {
   root.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[el.getAttribute('data-t')]; });
   root.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === z.lang)));
   root.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', String(+b.getAttribute('data-p') === plus)));
+  root.querySelectorAll('[data-r]').forEach(b => { b.textContent = T.rar[b.getAttribute('data-r')]; b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === z.rar)); });
   q('[data-plus]').setAttribute('aria-label', T.plus);
+  q('[data-rar]').setAttribute('aria-label', T.selten);
   lvlFeld.setAttribute('aria-label', T.level);
-  q('[data-info]').textContent = T.info(lvl, plus) + (cap < 5 ? T.cap(cap) : '');
-  q('[data-tabelle]').innerHTML = `<thead><tr><th>${T.bonus}</th>${[1, 2, 3, 4, 5].map(t => `<th class="s${t}">${T.stufe} ${t}<span>${T.wort[t]}</span></th>`).join('')}</tr></thead><tbody>` +
-    GRUPPEN.map((typen, gi) => `<tr><td class="gruppe" colspan="6">${T.gruppen[gi]}</td></tr>` +
-      typen.map(k => `<tr><td>${T.namen[k]}</td>${[1, 2, 3, 4, 5].map(t => `<td class="${t > cap ? 'zu' : ''}">${zeig(k, wert(k, t, lvl, plus))}</td>`).join('')}</tr>`).join('')).join('') + '</tbody>';
+  teilFeld.innerHTML = `<option value="">${T.alleTeile}</option>` + Object.keys(TEILE).map(s => `<option value="${s}">${T.slot[s].charAt(0).toUpperCase() + T.slot[s].slice(1)}</option>`).join('');
+  teilFeld.value = z.teil;
+  const art = !z.teil ? '' : SCHMUCK.includes(z.teil) ? 'schmuck' : SCHUTZ.includes(z.teil) ? 'schutz' : 'waffe';
+  q('[data-info]').textContent = T.info(lvl, plus) + (z.teil ? '' : T.teile(slots.length === 8 ? T.alle : slots.map(s => T.slot[s]).join(', '), SETS.includes(lvl))) +
+    T.zeilen(T.rar[z.rar], SELTEN[z.rar].n) + (art ? T.nurTeil[art] : '') + (cap < 5 ? T.cap(cap) : '');
+  // Mein Wert
+  const sichtbar = GRUPPEN.flat().filter(k => gibtEs(k, z.teil));
+  if (!sichtbar.includes(z.mtyp)) z.mtyp = sichtbar[0];
+  mTyp.innerHTML = sichtbar.map(k => `<option value="${k}">${T.namen[k]}</option>`).join('');
+  mTyp.value = z.mtyp; mTyp.setAttribute('aria-label', T.bonus);
+  mWert.placeholder = T.platz; mWert.setAttribute('aria-label', T.platz);
+  const erg = meinErgebnis(T, lvl, plus, zeig);
+  q('[data-merg]').innerHTML = erg.html;
+  // Tabelle
+  const ch = chancen(z.rar, lvl), pct = p => p > 0 ? (p < 0.001 ? '<0,1' : zahl(p * 100, p < 0.1 ? 1 : 0)) + (z.lang === 'en' ? '%' : ' %') : '–';
+  const naechst = z.next && plus < 9;
+  q('[data-tabelle]').innerHTML = `<thead><tr><th>${T.bonus}</th>${[1, 2, 3, 4, 5].map(t => `<th class="s${t}">${T.stufe} ${t}<span>${T.wort[t]}</span></th>`).join('')}</tr>` +
+    `<tr class="chance"><th>${T.chance}<span>${T.rar[z.rar]}</span></th>${ch.map(p => `<th>${pct(p).replace('<', '&lt;')}</th>`).join('')}</tr></thead><tbody>` +
+    GRUPPEN.map((typen, gi) => {
+      const zeilen = typen.filter(k => gibtEs(k, z.teil));
+      if (!zeilen.length) return '';
+      return `<tr><td class="gruppe" colspan="6">${T.gruppen[gi]}${gi === 2 ? `<span style="display:block;text-transform:none;letter-spacing:0;font-weight:400;color:var(--matt)">${T.gegner}</span>` : ''}</td></tr>` +
+        zeilen.map(k => `<tr><td>${T.namen[k]}</td>${[1, 2, 3, 4, 5].map(t => {
+          const w = wert(k, t, lvl, plus), n = plus < 9 ? wert(k, t, lvl, plus + 1) : null;
+          const kl = [t > cap ? 'zu' : '', erg.t === t && z.mtyp === k ? `treffer s${t}` : ''].filter(Boolean).join(' ');
+          return `<td class="${kl}"${n !== null ? ` title="${T.mit(plus + 1)}: ${zeig(k, n)}"` : ''}>${zeig(k, w)}${naechst && n !== null ? `<i>${T.mit(plus + 1)}: ${zeig(k, n)}</i>` : ''}</td>`;
+        }).join('')}</tr>`).join('');
+    }).join('') + '</tbody>';
   try { localStorage.setItem('wertetabelle', JSON.stringify(z)); } catch (e) {}
 }
-lvlFeld.addEventListener('input', zeichnen);
+lvlFeld.addEventListener('change', zeichnen);
+teilFeld.addEventListener('change', () => { z.teil = teilFeld.value; zeichnen(); });
+mTyp.addEventListener('change', () => { z.mtyp = mTyp.value; zeichnen(); });
+mWert.addEventListener('input', () => { z.mwert = mWert.value; zeichnen(); });
+q('[data-next]').addEventListener('change', e => { z.next = e.target.checked; zeichnen(); });
 root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
   if (b.hasAttribute('data-p')) { z.plus = +b.getAttribute('data-p'); zeichnen(); }
+  else if (b.hasAttribute('data-r')) { z.rar = b.getAttribute('data-r'); zeichnen(); }
   else if (b.hasAttribute('data-lang')) { z.lang = b.getAttribute('data-lang'); zeichnen(); }
-  else if (b.hasAttribute('data-schritt')) { lvlFeld.value = Math.max(1, Math.min(200, (parseInt(lvlFeld.value, 10) || 1) + +b.getAttribute('data-schritt'))); zeichnen(); }
+  else if (b.hasAttribute('data-schritt')) { const liste = levelVon(z.teil), i = liste.indexOf(naechstes(parseInt(lvlFeld.value, 10) || 1, liste)) + +b.getAttribute('data-schritt'); lvlFeld.value = String(liste[Math.max(0, Math.min(liste.length - 1, i))]); zeichnen(); }
 });
 zeichnen();
 });
