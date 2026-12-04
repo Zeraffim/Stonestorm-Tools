@@ -366,7 +366,9 @@ const GEGNER = ['vsAnimal', 'vsUndead', 'vsFire', 'vsIce', 'vsBandit', 'vsOrc', 
 // ---------- Chance je Stufe beim Würfeln (content.bonus.tiers + tierLevel, gleiche Rechnung wie im Spiel) ----------
 const SELTEN = {common:{range:[1,3],w:[75,22,3,0,0],n:1},rare:{range:[1,4],w:[60,28,10,2,0],n:2},heroic:{range:[2,5],w:[0,55,32,11,2],n:3},unique:{range:[3,5],w:[0,0,34,33,33],n:4},storm:{range:[3,5],w:[0,0,34,33,33],n:4}};
 const TL = {from1: 40, mult1: 0.7, from2: 50, mult2: 0.5, lowT5: 0.1};
-function chancen(rar, lvl) {
+// Heroische/mythische/sturmgehärtete Teile würfeln mit dem Heldenlevel, wenn es höher ist (an den Würfel-Chancen des Spiels geprüft: Level-46-Teile bei Held 62)
+function chancen(rar, itemLvl, held = 0) {
+  const lvl = ['heroic', 'unique', 'storm'].includes(rar) && held > itemLvl ? held : itemLvl;
   const r = SELTEN[rar], cap = obergrenze(lvl), m = lvl >= TL.from2 ? TL.mult2 : lvl >= TL.from1 ? TL.mult1 : 1, g = [0, 0, 0, 0, 0];
   for (let v = r.range[0]; v <= r.range[1]; v++) if (v <= cap) g[v - 1] = r.w[v - 1] * (v >= 4 ? m : 1) * (v === 5 && lvl < TL.from1 ? TL.lowT5 : 1);
   const s = g.reduce((a, b) => a + b, 0);
@@ -442,7 +444,8 @@ const TEXT = {
       ziel: 'Was willst du beim Würfeln schaffen? „4+“ heißt: mindestens eine Zeile mit Stufe 4 oder 5. „5“ heißt: mindestens eine Zeile mit Stufe 5.',
       zbonus: '„Egal welcher Bonus“: Hauptsache eine Zeile hat die Stufe. „Ein bestimmter Bonus“: z. B. nur Schaden. „Einer von zwei (ODER)“: z. B. Schaden oder HP – einer reicht. „Zwei zusammen (UND)“: z. B. Schaden und HP – beide müssen auf dem Gegenstand sein. Tipp: Du kannst auch einfach auf die Symbole darunter tippen.',
       welche: 'Tipp auf ein Symbol, dann leuchtet es und zählt. Nochmal tippen schaltet es wieder aus. Andere Boni wählst du in der Liste. Rechts daneben stellst du für jeden Bonus ein, welche Stufe er mindestens haben soll, z. B. Schaden 4+ und HP 3+. Hast du einen Bonus schon und hältst ihn fest, wähl nur den anderen.',
-      budget: 'Tipp ein, wie viel Nyang du ausgeben willst. Du siehst dann, wie viele Würfe das sind und wie wahrscheinlich du dein Ziel damit schaffst. Du kannst auch  und mythische Teile: Sie kosten so viel wie ein Teil auf deinem Heldenlevel, wenn das höher ist. Kannst du auch leer lassen.',
+      budget: 'Tipp ein, wie viel Nyang du ausgeben willst. Du siehst dann, wie viele Würfe das sind und wie wahrscheinlich du dein Ziel damit schaffst. Du kannst auch „5 Mio“ oder „800k“ schreiben.',
+      held: 'Für heroische und mythische Teile: Sie würfeln mit den Stufen-Chancen deines Heldenlevels und kosten so viel wie ein Teil auf deinem Heldenlevel, wenn das höher ist. Kannst du auch leer lassen.',
       lock: 'Im Spiel kannst du eine gute Zeile festhalten, damit sie beim Würfeln bleibt. Das kostet 10 Sturmmünzen pro Wurf, und es wird eine Zeile weniger neu gewürfelt.',
     },
     proWurf: 'Preis pro Wurf', chanceWurf: 'Chance pro Wurf', schnittW: 'Im Schnitt', wuerfe: n => `${n} Würfe`, wurf1: '1 Wurf',
@@ -518,7 +521,8 @@ const TEXT = {
       ziel: 'What do you want from rolling? “4+” means at least one line at tier 4 or 5. “5” means at least one line at tier 5.',
       zbonus: '“Any bonus”: any line at the tier counts. “One specific bonus”: e.g. only damage. “One of two (OR)”: e.g. damage or HP – one is enough. “Both together (AND)”: e.g. damage and HP – both must be on the item. Tip: you can also just tap the symbols below.',
       welche: 'Tap a symbol to light it up and count it. Tap again to switch it off. Pick other bonuses from the list. Next to each bonus, set the minimum tier it should have, e.g. damage 4+ and HP 3+. If you already have one bonus and lock it, pick only the other.',
-      budget: 'Type how much nyang you want to spend. You then see how many rolls that is and how likely you reach your goal. You can also write  and mythic items: they cost as much as an item at your hero level if that is higher. You can leave it empty.',
+      budget: 'Type how much nyang you want to spend. You then see how many rolls that is and how likely you reach your goal. You can also write “5m” or “800k”.',
+      held: 'For heroic and mythic items: they roll with the tier odds of your hero level and cost as much as an item at your hero level if that is higher. You can leave it empty.',
       lock: 'In the game you can lock a good line so it stays when you reroll. That costs 10 Storm Coins per roll, and one line fewer is rerolled.',
     },
     proWurf: 'Price per roll', chanceWurf: 'Chance per roll', schnittW: 'On average', wuerfe: n => `${n} rolls`, wurf1: '1 roll',
@@ -616,7 +620,7 @@ function zeichnen() {
   q('[data-schritt="-1"]').disabled = li <= 0; q('[data-schritt="1"]').disabled = li >= liste.length - 1;
   teilFeld.innerHTML = `<option value="">${T.alleTeile}</option>` + Object.keys(TEILE).map(s => `<option value="${s}">${T.slot[s].charAt(0).toUpperCase() + T.slot[s].slice(1)}</option>`).join('');
   teilFeld.value = z.teil;
-  const n = SELTEN[z.rar].n, ch = chancen(z.rar, lvl);
+  const heldLv = parseInt(z.held, 10) || 0, n = SELTEN[z.rar].n, ch = chancen(z.rar, lvl, heldLv);
   q('[data-info]').textContent = T.info(lvl, plus, T.rar[z.rar], n) + (cap < 5 ? T.cap(cap) : '');
   const sichtbar = GRUPPEN.flat().filter(k => gibtEs(k, z.teil));
   const optionen = sel => sichtbar.map(k => `<option value="${k}"${k === sel ? ' selected' : ''}>${ohneTrenn(T.namen[k])}</option>`).join('');
@@ -682,7 +686,7 @@ function zeichnen() {
       q('[data-blvl]').innerHTML = bl.map(l => `<option value="${l}"${l === z.blvl ? ' selected' : ''}>${l}</option>`).join('');
       q('[data-bplus]').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<option value="${i}"${i === z.bplus ? ' selected' : ''}>+${i}</option>`).join('');
       q('[data-brar]').innerHTML = Object.keys(SELTEN).map(r => `<option value="${r}"${r === z.brar ? ' selected' : ''}>${T.rar[r]}</option>`).join('');
-      const B = bewerte(q('[data-bew="b"]'), z.bewB, SELTEN[z.brar].n, z.blvl, z.bplus, chancen(z.brar, z.blvl));
+      const B = bewerte(q('[data-bew="b"]'), z.bewB, SELTEN[z.brar].n, z.blvl, z.bplus, chancen(z.brar, z.blvl, heldLv));
       const kasten = (name, X) => `<div class="sswt-zahl"><span>${name} · ${T.besser}</span><b>${X.k ? proz(X.besser) : '–'}</b><small>${X.k ? T.zahlKlein(zahl(X.avg, 1), X.S) : T.zeileLeer}</small></div>`;
       let urteil = `<p class="sswt-hinweis">${T.vglFehlt}</p>`;
       if (A.k && B.k) {

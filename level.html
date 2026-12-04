@@ -223,7 +223,6 @@ const LEVEL_CAP = 70;                    // limits.levelCap
 const XP_ANTEIL = [0.2375,0.18,0.1363,0.1033,0.07825,0.05928,0.04491,0.03402,0.02577,0.017568,0.012867,0.011441,0.011349,0.010557,0.009864,0.00918,0.008951,0.008379,0.007669,0.00704,0.006479,0.005979,0.005472,0.005019,0.004662,0.004338,0.003934,0.003571,0.003244,0.002948,0.002697,0.00247,0.002264,0.002076,0.001904,0.001766,0.001654,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.001515,0.001466,0.001418,0.001372,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328];
 const ENERGIE_PRO_EINHEIT = 6, EICHUNG = 33294.2 / (151264000 * 0.001328 / 6), NYANG_JE_XP = 0.15;
 const xpProEnergie = L => xpFuer(L) * XP_ANTEIL[L - 1] / ENERGIE_PRO_EINHEIT * EICHUNG;
-const BONUS_MAX = 1;                     // reward.cap = 2 → höchstens +100 %
 const TEE = { energie: 25, max: 17 };    // spine.energy.refill: +25 Energie, 16 am Tag (17 mit Kaiserpass)
 const TEE_PREIS = [10,13,17,22,29,37,48,63,82,106,138,179,233,303,394,512,665]; // Sturmmünzen-Grundpreis je Tee
 const teeFaktor = L => L < 20 ? 1 : L <= 60 ? 1 + 1.75 * Math.pow((L - 20) / 40, 1.5) : 2.75 + 0.75 * (L - 60) / 39; // levelGrowth / levelGrowthHigh
@@ -391,7 +390,7 @@ function zeichnen() {
   qa('[data-e]').forEach(el => { const k = el.getAttribute('data-e'); el.placeholder = ePh[k]; el.disabled = amEnde; if (document.activeElement !== el) el.value = z[k]; });
   const bonus = s => { const n = parseFloat(String(s || '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n / 100 : 0; };
   const en = zahlAus(z.energie) || 100, teeRoh = zahlAus(z.tee), tee = Math.min(TEE.max, teeRoh);
-  const xpB = bonus(z.xpb), nyB = bonus(z.nyb), xpM = 1 + Math.min(BONUS_MAX, xpB), nyM = 1 + Math.min(BONUS_MAX, nyB);
+  const xpB = bonus(z.xpb), nyB = bonus(z.nyb), xpM = 1 + xpB, nyM = 1 + nyB; // Gesamtwert aus „Boni nach Quelle“ – die Spielgrenze ist dort schon eingerechnet
   const proTag = en + tee * TEE.energie;
   let eo = '';
   if (!amEnde) {
@@ -405,7 +404,7 @@ function zeichnen() {
     eo += `<div class="tage"><span>${T.enBis} <select data-ziel aria-label="${T.enBis}">${zo2}</select></span><b>${T.tage(dTxt).replace(/\d+(\.\d+)?/, m => Number(m).toLocaleString(T.zahl))}</b><small>${T.nurEnergie}</small></div>`;
   }
   q('[data-enout]').innerHTML = eo;
-  const warn = [teeRoh > TEE.max ? T.teeMax(TEE.max) : '', (xpB > BONUS_MAX || nyB > BONUS_MAX) ? T.bonusMax : ''].filter(Boolean);
+  const warn = [teeRoh > TEE.max ? T.teeMax(TEE.max) : ''].filter(Boolean);
   if (warn.length) q('[data-enout]').insertAdjacentHTML('beforeend', `<p class="sh-hinweis" style="grid-column:1/-1">⚠️ ${warn.join(' ')}</p>`);
 
   // ---- Als Nächstes ----
