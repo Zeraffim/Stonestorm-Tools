@@ -33,6 +33,18 @@
 
   <section class="sh-karte sh-fazit" data-ergebnis aria-live="polite"></section>
 
+  <section class="sh-karte sh-energie">
+    <div class="sh-schritt"><span data-t="enTitel"></span></div>
+    <div class="sh-vier">
+      <label class="sh-label"><span data-t="enWahl"></span><input class="sh-sel" data-e="energie" type="text" inputmode="numeric" autocomplete="off"><small class="sh-tipp" data-t="enTipp"></small></label>
+      <label class="sh-label"><span data-t="teeWahl"></span><input class="sh-sel" data-e="tee" type="text" inputmode="numeric" autocomplete="off"></label>
+      <label class="sh-label"><span data-t="xpbWahl"></span><input class="sh-sel" data-e="xpb" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="sh-label"><span data-t="nybWahl"></span><input class="sh-sel" data-e="nyb" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="sh-enout" data-enout aria-live="polite"></div>
+    <p class="sh-hinweis" data-t="enHinweis"></p>
+  </section>
+
   <section class="sh-karte">
     <div class="sh-schritt"><span data-t="naechstTitel"></span></div>
     <div class="sh-naechste" data-naechste></div>
@@ -115,6 +127,17 @@
 .sh-ziel select{min-height:40px;font:700 15px "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--feld);border:1px solid var(--linie);border-radius:8px;padding:4px 8px}
 .sh-ziel b{color:var(--gold)}
 .sh-hinweis{font-size:14.5px;color:var(--matt)}
+.sh-energie{display:grid;gap:14px}
+.sh-energie > .sh-schritt{margin:0}
+.sh-vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.sh-enout{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sh-enout > div{padding:12px 14px;border-radius:10px;background:var(--feld2);border:1px solid var(--linie2);display:flex;flex-direction:column;gap:2px}
+.sh-enout span{font-size:13.5px;color:var(--matt)}
+.sh-enout b{font-size:clamp(18px,3vw,22px);color:var(--gold);line-height:1.25}
+.sh-enout small{font-size:13.5px;color:var(--ink)}
+.sh-enout .tage{border-color:var(--gold)}
+.sh-enout .tage select{min-height:34px;font:700 14px "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--feld);border:1px solid var(--linie);border-radius:8px;padding:2px 6px}
+@media(max-width:760px){.sh-vier{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-enout{grid-template-columns:1fr}}
 .sh-naechste{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 .sh-naechste > div{background:var(--feld2);border:1px solid var(--linie2);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px}
 .sh-naechste b{display:block;font-size:16px}
@@ -196,6 +219,14 @@ const XP_HIGH = [151264000,151264000,151264000,151264000,151264000,151264000,151
 const HIGH_AB = 60;
 const xpFuer = L => L >= HIGH_AB ? XP_HIGH[L - HIGH_AB] : XP_TABLE[L - 1]; // XP von Level L auf L+1
 const LEVEL_CAP = 70;                    // limits.levelCap
+// Streifzüge: XP pro Energie = XP fürs Level × spine.eq.xpShareOfU / 6 Energie (eine Einheit). Am Spiel geprüft: Level 62 = 33.294 XP und 4.994 Nyang pro Energie (ohne Bonus).
+const XP_ANTEIL = [0.2375,0.18,0.1363,0.1033,0.07825,0.05928,0.04491,0.03402,0.02577,0.017568,0.012867,0.011441,0.011349,0.010557,0.009864,0.00918,0.008951,0.008379,0.007669,0.00704,0.006479,0.005979,0.005472,0.005019,0.004662,0.004338,0.003934,0.003571,0.003244,0.002948,0.002697,0.00247,0.002264,0.002076,0.001904,0.001766,0.001654,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.00155,0.001515,0.001466,0.001418,0.001372,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328,0.001328];
+const ENERGIE_PRO_EINHEIT = 6, EICHUNG = 33294.2 / (151264000 * 0.001328 / 6), NYANG_JE_XP = 0.15;
+const xpProEnergie = L => xpFuer(L) * XP_ANTEIL[L - 1] / ENERGIE_PRO_EINHEIT * EICHUNG;
+const BONUS_MAX = 1;                     // reward.cap = 2 → höchstens +100 %
+const TEE = { energie: 25, max: 17 };    // spine.energy.refill: +25 Energie, 16 am Tag (17 mit Kaiserpass)
+const TEE_PREIS = [10,13,17,22,29,37,48,63,82,106,138,179,233,303,394,512,665]; // Sturmmünzen-Grundpreis je Tee
+const teeFaktor = L => L < 20 ? 1 : L <= 60 ? 1 + 1.75 * Math.pow((L - 20) / 40, 1.5) : 2.75 + 0.75 * (L - 60) / 39; // levelGrowth / levelGrowthHigh
 const WIND = { minLevel: 10, near: 3, nearPct: 30, far: 8, farPct: 60 }; // Aufholwind (worldLevel.rule)
 const MAPS = [[1, 1, 15], [2, 15, 26], [3, 26, 37], [4, 37, 46], [5, 46, 54], [6, 54, 60], [7, 61, 70]];
 const DUNGEONS = [['wild', 10, 18], ['monkey', 19, 26], ['spider', 32, 43], ['dragon', 48, 70]];
@@ -227,6 +258,13 @@ const TEXT = {
     fehltSub: (p, l) => `${p} von Level ${l} geschafft`, brauchtSub: 'Trag oben deine XP ein, dann siehst du, wie viel noch fehlt.',
     capTxt: c => `Du bist an der Levelgrenze (${c}).`, capSub: 'Höher geht es erst, wenn das Spiel die Grenze anhebt.',
     bis: 'Bis', bisTxt: x => `brauchst du noch <b>${x}</b> XP`,
+    enTitel: '⚡ Wie viel bringt deine Energie?', enWahl: 'Deine Energie pro Tag (normal)', enTipp: 'Steht im Spiel oben bei der Energie, z. B. 0 / 128 → 128. Ohne Extras sind es 100.', teeWahl: 'Sturmtee pro Tag (+25)', xpbWahl: 'XP-Bonus in %', nybWahl: 'Nyang-Bonus in %',
+    bonusPh: 'z. B. 80',
+    enMit: e => `Mit ${e} Energie`, enProTag: (e, t) => t ? `Pro Tag (${e} + ${t} Tee = ${e + t * 25} Energie)` : `Pro Tag (${e} Energie)`,
+    enXp: x => `≈ ${x} XP`, enNy: n => `≈ ${n} Nyang`, teeKosten: s => `Tee kostet heute ≈ ${s} Sturmmünzen`,
+    enBis: 'Bis', tage: d => d < 1 ? 'unter 1 Tag' : `≈ ${d} ${d === 1 ? 'Tag' : 'Tage'}`, nurEnergie: 'nur mit Energie gerechnet',
+    teeMax: m => `Mehr als ${m} Sturmtee am Tag gehen im Spiel nicht (16, mit Kaiserpass 17).`, bonusMax: 'Mehr als +100 % zählt im Spiel nicht, darum rechne ich mit +100 %.',
+    enHinweis: 'Gerechnet mit Streifzügen (XP pro Energie steigt mit deinem Level). Deinen XP- und Nyang-Bonus siehst du im Charakterbogen unter „Boni nach Quelle“. Quests, Dungeons, AFK-Beute und Patrouille sind nicht eingerechnet – damit bist du schneller. Die Werte sind gerundet; für Level 62 sind sie am Spiel geprüft, für andere Level aus den Spieldaten abgeleitet.',
     naechstTitel: 'Als Nächstes schaltest du frei', nochLv: n => `in <em>${n}</em> ${n === 1 ? 'Level' : 'Leveln'}`, nichtsMehr: 'Du hast alles freigeschaltet, was es gerade gibt.',
     weltTitel: '🌬️ Mehr XP durch Aufholwind?', weltWahl: 'Weltlevel heute', weltPh: 'z. B. 42',
     weltTxt: 'Bist du mindestens 3 Level unter dem Weltlevel, bekommst du +30 % XP, ab 8 Level darunter +60 %. Das Weltlevel siehst du im Spiel, wenn du auf die XP-Leiste tippst.',
@@ -268,6 +306,13 @@ const TEXT = {
     fehltSub: (p, l) => `${p} of level ${l} done`, brauchtSub: 'Enter your XP above to see how much is left.',
     capTxt: c => `You are at the level cap (${c}).`, capSub: 'You can only go higher once the game raises the cap.',
     bis: 'To', bisTxt: x => `you still need <b>${x}</b> XP`,
+    enTitel: '⚡ What is your energy worth?', enWahl: 'Your energy per day (normal)', enTipp: 'Shown at the top of the game next to energy, e.g. 0 / 128 → 128. Without extras it is 100.', teeWahl: 'Storm tea per day (+25)', xpbWahl: 'XP bonus in %', nybWahl: 'Nyang bonus in %',
+    bonusPh: 'e.g. 80',
+    enMit: e => `With ${e} energy`, enProTag: (e, t) => t ? `Per day (${e} + ${t} tea = ${e + t * 25} energy)` : `Per day (${e} energy)`,
+    enXp: x => `≈ ${x} XP`, enNy: n => `≈ ${n} nyang`, teeKosten: s => `Tea costs ≈ ${s} storm coins today`,
+    enBis: 'To', tage: d => d < 1 ? 'under 1 day' : `≈ ${d} day${d === 1 ? '' : 's'}`, nurEnergie: 'energy only',
+    teeMax: m => `The game allows at most ${m} storm teas a day (16, 17 with the Emperor Pass).`, bonusMax: 'More than +100% does not count in the game, so I use +100%.',
+    enHinweis: 'Based on forays (XP per energy rises with your level). Your XP and nyang bonus is on the character sheet under “Bonuses by source”. Quests, dungeons, AFK loot and patrol are not included – with them you are faster. Values are rounded; level 62 is checked in the game, other levels are derived from the game data.',
     naechstTitel: 'What you unlock next', nochLv: n => `in <em>${n}</em> level${n === 1 ? '' : 's'}`, nichtsMehr: 'You have unlocked everything there is right now.',
     weltTitel: '🌬️ More XP from catch-up wind?', weltWahl: 'World level today', weltPh: 'e.g. 42',
     weltTxt: 'If you are at least 3 levels below the world level, you get +30% XP, from 8 levels below +60%. The game shows the world level when you tap the XP bar.',
@@ -305,7 +350,7 @@ const TEXT = {
 
 const q = s => root.querySelector(s), qa = s => root.querySelectorAll(s);
 let z; try { z = JSON.parse(localStorage.getItem('levelplaner') || 'null'); } catch (e) { z = null; }
-z = Object.assign({ lvl: 30, xp: '', ziel: 0, welt: '', offen: [], lang: '' }, z || {});
+z = Object.assign({ lvl: 30, xp: '', ziel: 0, welt: '', offen: [], lang: '', energie: '', tee: '', xpb: '', nyb: '' }, z || {});
 if (!Array.isArray(z.offen)) z.offen = [];
 const urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
 z.lang = TEXT[urlLang] ? urlLang : TEXT[z.lang] ? z.lang : (navigator.language || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
@@ -340,6 +385,28 @@ function zeichnen() {
     h += `<div class="sh-ziel"><span>${T.bis}</span><select data-ziel aria-label="${T.bis}">${zo}</select><span>${T.bisTxt(zahl(summe))}</span></div>`;
   }
   q('[data-ergebnis]').innerHTML = h;
+
+  // ---- Energie, Sturmtee und Tage ----
+  const ePh = { energie: '100', tee: '0', xpb: T.bonusPh, nyb: T.bonusPh };
+  qa('[data-e]').forEach(el => { const k = el.getAttribute('data-e'); el.placeholder = ePh[k]; el.disabled = amEnde; if (document.activeElement !== el) el.value = z[k]; });
+  const bonus = s => { const n = parseFloat(String(s || '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n / 100 : 0; };
+  const en = zahlAus(z.energie) || 100, teeRoh = zahlAus(z.tee), tee = Math.min(TEE.max, teeRoh);
+  const xpB = bonus(z.xpb), nyB = bonus(z.nyb), xpM = 1 + Math.min(BONUS_MAX, xpB), nyM = 1 + Math.min(BONUS_MAX, nyB);
+  const proTag = en + tee * TEE.energie;
+  let eo = '';
+  if (!amEnde) {
+    const xe = xpProEnergie(L) * xpM, ne = xpProEnergie(L) * NYANG_JE_XP * nyM;
+    let teeSm = 0; for (let i = 0; i < tee; i++) teeSm += Math.round(TEE_PREIS[i] * teeFaktor(L));
+    eo += tee ? `<div><span>${T.enMit(en)}</span><b>${T.enXp(zahl(en * xe))}</b><small>${T.enNy(zahl(en * ne))}</small></div>` : '';
+    eo += `<div><span>${T.enProTag(en, tee)}</span><b>${T.enXp(zahl(proTag * xe))}</b><small>${T.enNy(zahl(proTag * ne))}${tee ? ' · ' + T.teeKosten(zahl(teeSm)) : ''}</small></div>`;
+    let energieNoetig = 0; for (let i = L; i < z.ziel; i++) energieNoetig += (xpFuer(i) - (i === L ? hab : 0)) / (xpProEnergie(i) * xpM);
+    const d = energieNoetig / proTag, dTxt = d < 1 ? 0 : d < 10 ? Math.round(d * 10) / 10 : Math.ceil(d);
+    let zo2 = ''; for (let i = L + 1; i <= LEVEL_CAP; i++) zo2 += `<option value="${i}"${i === z.ziel ? ' selected' : ''}>${T.level} ${i}</option>`;
+    eo += `<div class="tage"><span>${T.enBis} <select data-ziel aria-label="${T.enBis}">${zo2}</select></span><b>${T.tage(dTxt).replace(/\d+(\.\d+)?/, m => Number(m).toLocaleString(T.zahl))}</b><small>${T.nurEnergie}</small></div>`;
+  }
+  q('[data-enout]').innerHTML = eo;
+  const warn = [teeRoh > TEE.max ? T.teeMax(TEE.max) : '', (xpB > BONUS_MAX || nyB > BONUS_MAX) ? T.bonusMax : ''].filter(Boolean);
+  if (warn.length) q('[data-enout]').insertAdjacentHTML('beforeend', `<p class="sh-hinweis" style="grid-column:1/-1">⚠️ ${warn.join(' ')}</p>`);
 
   // ---- Als Nächstes ----
   const ziele = UNLOCKS.map(([lv, k]) => ({ lv, name: T.u[k][0], d: T.u[k][1] }))
@@ -415,6 +482,7 @@ const neuesLevel = n => { n = Math.max(1, Math.min(LEVEL_CAP, n)); if (n !== z.l
 q('[data-lvl]').addEventListener('change', e => { neuesLevel(+e.target.value); zeichnen(); });
 q('[data-xp]').addEventListener('input', e => { z.xp = e.target.value; zeichnen(); });
 q('[data-welt]').addEventListener('input', e => { z.welt = e.target.value; zeichnen(); });
+qa('[data-e]').forEach(el => el.addEventListener('input', e => { z[e.target.getAttribute('data-e')] = e.target.value; zeichnen(); }));
 root.addEventListener('change', e => { if (e.target.matches('[data-ziel]')) { z.ziel = +e.target.value; zeichnen(); } });
 qa('[data-klapp]').forEach(d => d.addEventListener('toggle', () => { const k = d.getAttribute('data-klapp'); z.offen = z.offen.filter(x => x !== k).concat(d.open ? [k] : []); try { localStorage.setItem('levelplaner', JSON.stringify(z)); } catch (e) {} }));
 root.addEventListener('click', e => {
